@@ -1,0 +1,44 @@
+{
+  "name": "whatsapp-gestor",
+  "version": "1.0.0",
+  "description": "WhatsApp Gestor - BIMCAT Consultants",
+  "author": "BIMCAT Consultants",
+  "license": "MIT",
+  "main": "start-packed.js",
+  "bin": "start-packed.js",
+  "type": "commonjs",
+  
+"scripts": {
+  "start": "electron .",
+  "start-dev": "node start-packed.js",
+  "build-pkg": "pkg . --targets node18-win-x64 --output WhatsApp-Gestor.exe"
+},
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "multer": "^2.2.0"
+  },
+
+  "devDependencies": {
+    "electron": "^42.4.0",
+    "electron-builder": "^26.15.2",
+    "pkg": "^5.8.1"
+  },
+
+  "pkg": {
+    "scripts": [
+      "backend/whatsapp-web.js",
+      "server.js",
+      "start-packed.js"
+    ],
+    "assets": [
+      "frontend/**/*",
+      "config/**/*",
+      "index.html"
+    ],
+    "targets": [
+      "node18-win-x64"
+    ],
+    "output": "WhatsApp-Gestor"
+  }
+}

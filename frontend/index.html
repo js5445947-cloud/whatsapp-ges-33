@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Gestor - BIMCAT</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> WhatsApp Gestor</h1>
+            <div class="status-bar">
+                <span id="status" class="status-badge disconnected">Desconectado</span>
+                <span id="syncStatus" class="sync-status" style="display: none;">⏳ Sincronizando...</span>
+                <button id="logoutBtn" class="btn-logout" style="display: none;">Cerrar Sesión</button>
+                <button id="openWebBtn" class="btn-web" style="display: none;">📡 Ver Conexion</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Sección: Conexión / QR Integrado -->
+            <section id="connectionSection" class="section">
+                <h2>1️⃣ Conectar WhatsApp</h2>
+                <div id="qrContainer" class="qr-container">
+                    <p>Cargando código QR...</p>
+                    <div class="spinner-small" style="margin: 20px auto;"></div>
+                    <img id="qrImage" src="" alt="QR Code" style="display: none; max-width: 280px;">
+                </div>
+                <p style="text-align: center; color: #666; font-size: 12px; margin-top: 15px;">
+                    <strong>📲 Instrucciones:</strong> Abre WhatsApp en tu celular → Configuración → Dispositivos vinculados → Escanea este código
+                </p>
+                <button id="connectBtn" class="btn-primary" style="display: none;">Reconectar</button>
+            </section>
+
+            <!-- Sección: Etiquetas -->
+            <section id="labelsSection" class="section" style="display: none;">
+                <h2>2️⃣ Seleccionar Etiqueta</h2>
+                <div class="label-loader" id="labelLoader" style="display: none;">
+                    <div class="spinner-small"></div>
+                    <p>Cargando etiquetas...</p>
+                </div>
+                <select id="labelSelect" class="input-select">
+                    <option value="">-- Selecciona una etiqueta --</option>
+                </select>
+                <div class="button-group">
+                    <button id="loadContactsBtn" class="btn-secondary">Cargar Contactos</button>
+                    <button id="refreshLabelsBtn" class="btn-secondary btn-small">🔄 Actualizar</button>
+                </div>
+            </section>
+
+            <!-- Sección: Contactos -->
+            <section id="contactsSection" class="section" style="display: none;">
+                <h2>3️⃣ Contactos en la Etiqueta</h2>
+                <div class="contacts-loader" id="contactsLoader" style="display: none;">
+                    <div class="spinner-small"></div>
+                    <p>Cargando contactos...</p>
+                </div>
+                <div id="contactsList" class="contacts-list"></div>
+            </section>
+
+            <!-- Sección: Grupos (Direccionar contactos) -->
+            <section id="groupsSection" class="section" style="display: none;">
+                <h2>🎯 Direccionar Contactos a Grupo</h2>
+                <select id="groupSelect" class="input-select">
+                    <option value="">-- Selecciona un Grupo de Destino --</option>
+                </select>
+                <button id="moveToGroupBtn" class="btn-secondary">Añadir Contactos al Grupo</button>
+            </section>
+
+            <!-- Sección: Mensaje -->
+   <!-- Sección: Mensaje -->
+<section id="messageSection" class="section" style="display: none;">
+    <h2>4️⃣ Redactar Mensaje o Archivo</h2>
+    <textarea id="messageInput" class="input-textarea" placeholder="Escribe tu mensaje aquí..."></textarea>
+    
+    <!-- Área de archivos -->
+    <div id="fileDropZone" class="file-drop-zone">
+        <p>📎 Arrastra archivos aquí o haz click para seleccionar</p>
+        <input type="file" id="fileInput" style="display: none;" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx">
+        <div id="selectedFileInfo" style="margin-top: 10px; color: #666; font-size: 14px;"></div>
+    </div>
+    
+    <div class="message-options">
+        <label>
+            <input type="number" id="delayInput" min="1000" max="10000" value="2000" class="input-number">
+            <span>ms entre mensajes</span>
+        </label>
+    </div>
+    <button id="sendBtn" class="btn-success">Enviar Mensajes</button>
+</section>
+
+            <!-- Sección: Resultados -->
+            <section id="resultsSection" class="section" style="display: none;">
+                <h2>5️⃣ Resultados del Envío</h2>
+                <div id="resultsList" class="results-list"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>BIMCAT Consultants © 2026 | WhatsApp Gestor v1.1</p>
+        </footer>
+    </div>
+
+    <!-- Modal para WhatsApp Web -->
+    <div id="webModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📱 WhatsApp Web</h2>
+                <button class="modal-close" id="closeWebBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="whatsappWebFrame" src="http://localhost:3000/api/whatsapp-web" style="width: 100%; height: 600px; border: none; border-radius: 10px;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
